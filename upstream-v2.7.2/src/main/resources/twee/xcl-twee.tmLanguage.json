@@ -1,0 +1,734 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "XCL Twee (X-Lowe)",
+  "scopeName": "source.xcl-twee",
+  "fileTypes": ["twee"],
+  "patterns": [
+    { "include": "#passage" }
+  ],
+  "repository": {
+    "passage": {
+      "name": "meta.passage.xcl-twee",
+      "begin": "^(::)\\s+(.+?)(?:\\s*(\\[[^\\]]*\\]))?\\s*$",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.passage.begin.xcl-twee" },
+        "2": { "name": "entity.name.section.passage.xcl-twee" },
+        "3": { "name": "entity.other.attribute-name.passage.tag.xcl-twee" }
+      },
+      "end": "^(?=::\\s+)",
+      "patterns": [
+        { "include": "#html-comments" },
+        { "include": "#script-tag" },
+        { "include": "#style-tag" },
+        { "include": "#html-tag" },
+
+        { "include": "#link-markup" },
+        { "include": "#xcl-macro-nav" },
+        { "include": "#xcl-macro-audio" },
+        { "include": "#xcl-macro-ui" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" },
+        { "include": "#hook" },
+        { "include": "#hook-reference" },
+        { "include": "#whitespace-collapse" },
+        { "include": "#curly-block" }
+      ]
+    },
+
+    "html-comments": {
+      "name": "comment.block.html",
+      "begin": "<!--",
+      "end": "-->"
+    },
+
+    "script-tag": {
+      "name": "meta.embedded.block.javascript.xcl-twee",
+      "begin": "(?i)(<)(script)\\b([^>]*)(>)(?!\\s*</script>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.html" },
+        "3": { "name": "meta.tag.attributes.html" },
+        "4": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "end": "(?i)(</)(script)(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.html" },
+        "3": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "patterns": [
+        { "include": "source.js" }
+      ]
+    },
+
+    "style-tag": {
+      "name": "meta.embedded.block.css.xcl-twee",
+      "begin": "(?i)(<)(style)\\b([^>]*)(>)(?!\\s*</style>)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.html" },
+        "3": { "name": "meta.tag.attributes.html" },
+        "4": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "end": "(?i)(</)(style)(>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.html" },
+        "3": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "patterns": [
+        { "include": "source.css" }
+      ]
+    },
+
+    "html-tag": {
+      "name": "meta.tag.other.html",
+      "begin": "(?i)(</?)([a-z][a-z0-9:-]*)\\b",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.tag.begin.html" },
+        "2": { "name": "entity.name.tag.other.html" }
+      },
+      "end": "(/?>)",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.tag.end.html" }
+      },
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.html",
+          "match": "\\b[A-Za-z_:][A-Za-z0-9_:\\-\\.]*\\b(?=\\s*=)"
+        },
+        {
+          "name": "punctuation.separator.key-value.html",
+          "match": "="
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#string-double"
+        }
+      ]
+    },
+
+
+    "link-markup": {
+      "name": "meta.link.twee.xcl-twee",
+      "match": "(\\[\\[)([^\\]]*?)(\\]\\])",
+      "captures": {
+        "1": { "name": "punctuation.definition.link.begin.xcl-twee" },
+        "2": { "name": "string.other.link.title.xcl-twee" },
+        "3": { "name": "punctuation.definition.link.end.xcl-twee" }
+      }
+    },
+
+    "xcl-macro-nav": {
+      "name": "meta.macro.call.xcl-twee",
+      "begin": "(?i)(\\()((?:\\$)?(?:display|goto|link\\-goto|click\\-goto|cs|simple_option))(\\s*:)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.begin.xcl-twee"
+        },
+        "2": {
+          "name": "support.function.macro.navigation.xcl-twee"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.xcl-twee"
+        }
+      },
+      "end": "(^(?=::\\s+))|(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "invalid.illegal.unclosed.macro.xcl-twee"
+        },
+        "2": {
+          "name": "punctuation.section.parens.end.xcl-twee"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#html-comments"
+        },
+        {
+          "include": "#script-tag"
+        },
+        {
+          "include": "#style-tag"
+        },
+        {
+          "include": "#html-tag"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#property-access"
+        },
+        {
+          "include": "#paren-expression"
+        },
+        {
+          "include": "#link-markup"
+        },
+        {
+          "include": "#hook"
+        },
+        {
+          "include": "#whitespace-collapse"
+        },
+        {
+          "include": "#curly-block"
+        },
+        {
+          "include": "#xcl-macro-nav"
+        },
+        {
+          "include": "#xcl-macro-audio"
+        },
+        {
+          "include": "#xcl-macro-ui"
+        },
+        {
+          "include": "#xcl-macro-dollar"
+        },
+        {
+          "include": "#xcl-macro"
+        }
+      ]
+    },
+    "xcl-macro-audio": {
+      "name": "meta.macro.call.xcl-twee",
+      "begin": "(?i)(\\()((?:\\$)?(?:play|sound|masteraudio|stop|stopall|playwhenread|bp_stimwhenread))(\\s*:)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.begin.xcl-twee"
+        },
+        "2": {
+          "name": "support.function.macro.audio.xcl-twee"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.xcl-twee"
+        }
+      },
+      "end": "(^(?=::\\s+))|(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "invalid.illegal.unclosed.macro.xcl-twee"
+        },
+        "2": {
+          "name": "punctuation.section.parens.end.xcl-twee"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#html-comments"
+        },
+        {
+          "include": "#script-tag"
+        },
+        {
+          "include": "#style-tag"
+        },
+        {
+          "include": "#html-tag"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#property-access"
+        },
+        {
+          "include": "#paren-expression"
+        },
+        {
+          "include": "#link-markup"
+        },
+        {
+          "include": "#hook"
+        },
+        {
+          "include": "#whitespace-collapse"
+        },
+        {
+          "include": "#curly-block"
+        },
+        {
+          "include": "#xcl-macro-nav"
+        },
+        {
+          "include": "#xcl-macro-audio"
+        },
+        {
+          "include": "#xcl-macro-ui"
+        },
+        {
+          "include": "#xcl-macro-dollar"
+        },
+        {
+          "include": "#xcl-macro"
+        }
+      ]
+    },
+    "xcl-macro-ui": {
+      "name": "meta.macro.call.xcl-twee",
+      "begin": "(?i)(\\()((?:\\$)?(?:pic|vid|map|chapter_title|lorebook_entry|notification|hidden_gem|redos|dm))(\\s*:)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.section.parens.begin.xcl-twee"
+        },
+        "2": {
+          "name": "support.function.macro.ui.xcl-twee"
+        },
+        "3": {
+          "name": "punctuation.separator.key-value.xcl-twee"
+        }
+      },
+      "end": "(^(?=::\\s+))|(\\))",
+      "endCaptures": {
+        "1": {
+          "name": "invalid.illegal.unclosed.macro.xcl-twee"
+        },
+        "2": {
+          "name": "punctuation.section.parens.end.xcl-twee"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#html-comments"
+        },
+        {
+          "include": "#script-tag"
+        },
+        {
+          "include": "#style-tag"
+        },
+        {
+          "include": "#html-tag"
+        },
+        {
+          "include": "#string-double"
+        },
+        {
+          "include": "#string-single"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#boolean"
+        },
+        {
+          "include": "#variable"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#property-access"
+        },
+        {
+          "include": "#paren-expression"
+        },
+        {
+          "include": "#link-markup"
+        },
+        {
+          "include": "#hook"
+        },
+        {
+          "include": "#whitespace-collapse"
+        },
+        {
+          "include": "#curly-block"
+        },
+        {
+          "include": "#xcl-macro-nav"
+        },
+        {
+          "include": "#xcl-macro-audio"
+        },
+        {
+          "include": "#xcl-macro-ui"
+        },
+        {
+          "include": "#xcl-macro-dollar"
+        },
+        {
+          "include": "#xcl-macro"
+        }
+      ]
+    },
+    "xcl-macro-dollar": {
+      "name": "meta.macro.call.xcl-twee",
+      "begin": "(\\()(\\$[A-Za-z_][\\w-]*)(\\s*:)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.parens.begin.xcl-twee" },
+        "2": { "name": "support.function.macro.custom.xcl-twee" },
+        "3": { "name": "punctuation.separator.key-value.xcl-twee" }
+      },
+      "end": "(^(?=::\\s+))|(\\))",
+      "endCaptures": {
+        "1": { "name": "invalid.illegal.unclosed.macro.xcl-twee" },
+        "2": { "name": "punctuation.section.parens.end.xcl-twee" }
+      },
+      "patterns": [
+        { "include": "#html-comments" },
+        { "include": "#script-tag" },
+        { "include": "#style-tag" },
+        { "include": "#html-tag" },
+
+        { "include": "#string-double" },
+        { "include": "#string-single" },
+        { "include": "#number" },
+        { "include": "#boolean" },
+        { "include": "#variable" },
+        { "include": "#operators" },
+        { "include": "#property-access" },
+        { "include": "#paren-expression" },
+        { "include": "#link-markup" },
+        { "include": "#hook" },
+        { "include": "#whitespace-collapse" },
+        { "include": "#curly-block" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" }
+      ]
+    },
+
+    "xcl-macro": {
+      "name": "meta.macro.call.xcl-twee",
+      "begin": "(\\()((?!\\$)[A-Za-z_][\\w-]*)(\\s*:)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.parens.begin.xcl-twee" },
+        "2": { "name": "entity.name.function.macro.xcl-twee" },
+        "3": { "name": "punctuation.separator.key-value.xcl-twee" }
+      },
+      "end": "(^(?=::\\s+))|(\\))",
+      "endCaptures": {
+        "1": { "name": "invalid.illegal.unclosed.macro.xcl-twee" },
+        "2": { "name": "punctuation.section.parens.end.xcl-twee" }
+      },
+      "patterns": [
+        { "include": "#html-comments" },
+        { "include": "#script-tag" },
+        { "include": "#style-tag" },
+        { "include": "#html-tag" },
+
+        { "include": "#string-double" },
+        { "include": "#string-single" },
+        { "include": "#number" },
+        { "include": "#boolean" },
+        { "include": "#variable" },
+        { "include": "#operators" },
+        { "include": "#property-access" },
+        { "include": "#paren-expression" },
+        { "include": "#link-markup" },
+        { "include": "#hook" },
+        { "include": "#whitespace-collapse" },
+        { "include": "#curly-block" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" }
+      ]
+    },
+
+    "hook": {
+      "patterns": [
+        {
+          "name": "meta.hook.named.xcl-twee",
+          "begin": "(\\|[A-Za-z_][A-Za-z0-9_]*[>\\)])(\\[)",
+          "beginCaptures": {
+            "1": { "name": "entity.name.tag.hook.xcl-twee" },
+            "2": { "name": "punctuation.section.brackets.begin.xcl-twee" }
+          },
+          "end": "(^(?=::\\s+))|(\\])(<[A-Za-z_][A-Za-z0-9_]*\\|)?",
+          "endCaptures": {
+            "1": { "name": "invalid.illegal.unclosed.hook.xcl-twee" },
+            "2": { "name": "punctuation.section.brackets.end.xcl-twee" },
+            "3": { "name": "entity.name.tag.hook.xcl-twee" }
+          },
+          "patterns": [
+            { "include": "#html-comments" },
+            { "include": "#script-tag" },
+            { "include": "#style-tag" },
+            { "include": "#html-tag" },
+
+            { "include": "#link-markup" },
+            { "include": "#xcl-macro-nav" },
+            { "include": "#xcl-macro-audio" },
+            { "include": "#xcl-macro-ui" },
+            { "include": "#xcl-macro-dollar" },
+            { "include": "#xcl-macro" },
+            { "include": "#hook" },
+            { "include": "#whitespace-collapse" },
+            { "include": "#curly-block" }
+          ]
+        },
+        {
+          "name": "meta.hook.xcl-twee",
+          "begin": "(\\[)(?!=)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.section.brackets.begin.xcl-twee" }
+          },
+          "end": "(^(?=::\\s+))|(\\])(<[A-Za-z_][A-Za-z0-9_]*\\|)?",
+          "endCaptures": {
+            "1": { "name": "invalid.illegal.unclosed.hook.xcl-twee" },
+            "2": { "name": "punctuation.section.brackets.end.xcl-twee" },
+            "3": { "name": "entity.name.tag.hook.xcl-twee" }
+          },
+          "patterns": [
+            { "include": "#html-comments" },
+            { "include": "#script-tag" },
+            { "include": "#style-tag" },
+            { "include": "#html-tag" },
+
+            { "include": "#link-markup" },
+            { "include": "#xcl-macro-nav" },
+            { "include": "#xcl-macro-audio" },
+            { "include": "#xcl-macro-ui" },
+            { "include": "#xcl-macro-dollar" },
+            { "include": "#xcl-macro" },
+            { "include": "#hook" },
+            { "include": "#whitespace-collapse" },
+            { "include": "#curly-block" }
+          ]
+        }
+      ]
+    },
+
+    "whitespace-collapse": {
+      "name": "meta.block.whitespace-collapse.xcl-twee",
+      "begin": "^\\s*([{\\[])(=)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.directive.begin.xcl-twee" },
+        "2": { "name": "keyword.control.whitespace-collapse.xcl-twee" }
+      },
+      "end": "^(?=::\\s+)",
+      "patterns": [
+        { "include": "#html-comments" },
+        { "include": "#script-tag" },
+        { "include": "#style-tag" },
+        { "include": "#html-tag" },
+        { "include": "#link-markup" },
+        { "include": "#xcl-macro-nav" },
+        { "include": "#xcl-macro-audio" },
+        { "include": "#xcl-macro-ui" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" },
+        { "include": "#hook" },
+        { "include": "#hook-reference" },
+        { "include": "#whitespace-collapse" },
+        { "include": "#curly-block" },
+        { "include": "#variable" },
+        { "include": "#number" },
+        { "include": "#boolean" }
+      ]
+    },
+
+    "curly-block": {
+      "name": "meta.block.curly.xcl-twee",
+      "begin": "(\\{)(?!=)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.braces.begin.xcl-twee" }
+      },
+      "end": "(?=^::\\s+)|(\\})",
+      "endCaptures": {
+        "1": { "name": "invalid.illegal.unclosed.block.xcl-twee" },
+        "2": { "name": "punctuation.section.braces.end.xcl-twee" }
+      },
+      "patterns": [
+        { "include": "#html-comments" },
+        { "include": "#script-tag" },
+        { "include": "#style-tag" },
+        { "include": "#html-tag" },
+
+        { "include": "#link-markup" },
+        { "include": "#xcl-macro-nav" },
+        { "include": "#xcl-macro-audio" },
+        { "include": "#xcl-macro-ui" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" },
+        { "include": "#hook" },
+        { "include": "#hook-reference" },
+        { "include": "#whitespace-collapse" },
+        { "include": "#curly-block" }
+      ]
+
+    },
+
+    "variable": {
+      "name": "variable.other.xcl-twee",
+      "match": "([\\$_]|\\?[\\$_]?)([A-Za-z][A-Za-z0-9_]*)\\b",
+      "captures": {
+        "1": { "name": "punctuation.definition.variable.xcl-twee" },
+        "2": { "name": "variable.other.identifier.xcl-twee" }
+      }
+    },
+
+    "property-access": {
+      "patterns": [
+        { "name": "keyword.operator.property.xcl-twee", "match": "\\bof\\b" },
+        { "name": "keyword.operator.possessive.xcl-twee", "match": "'s\\b" }
+      ]
+    },
+
+    "hook-reference": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.hook.xcl-twee",
+          "match": "\\?[A-Za-z_][A-Za-z0-9_]*\\b"
+        },
+        {
+          "name": "entity.name.tag.hook.xcl-twee",
+          "match": "\\([A-Za-z_][A-Za-z0-9_]*\\|"
+        },
+        {
+          "name": "entity.name.tag.hook.xcl-twee",
+          "match": "\\|[A-Za-z_][A-Za-z0-9_]*\\)"
+        }
+      ]
+    },
+
+    "paren-expression": {
+      "name": "meta.group.parens.xcl-twee",
+      "begin": "(\\()(?!(?:\\$)?[A-Za-z_][\\w-]*\\s*:)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.parens.begin.xcl-twee" }
+      },
+      "end": "(\\))",
+      "endCaptures": {
+        "1": { "name": "punctuation.section.parens.end.xcl-twee" }
+      },
+      "patterns": [
+        { "include": "#paren-expression" },
+        { "include": "#string-double" },
+        { "include": "#string-single" },
+        { "include": "#number" },
+        { "include": "#boolean" },
+        { "include": "#variable" },
+        { "include": "#operators" },
+        { "include": "#property-access" },
+        { "include": "#xcl-macro-nav" },
+        { "include": "#xcl-macro-audio" },
+        { "include": "#xcl-macro-ui" },
+        { "include": "#xcl-macro-dollar" },
+        { "include": "#xcl-macro" }
+      ]
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.xcl-twee",
+          "match": "\\b(is|to|into|and|or|not|contains|does|when|via|where|bind|matches)\\b"
+        },
+        {
+          "name": "keyword.operator.comparison.xcl-twee",
+          "match": "(?<=[\"'\\w\\d\\s])(<=|>=|<(?![a-zA-Z/])|>)(?=[\"'\\w\\d\\s\\$])"
+        },
+        {
+          "name": "keyword.operator.arithmetic.xcl-twee",
+          "match": "(\\+|\\-|\\*|/|%|=)"
+        }
+      ]
+    },
+
+    "number": {
+      "name": "constant.numeric.xcl-twee",
+      "match": "\\b((0(x|X)[0-9a-fA-F]+)|([0-9]+(\\.[0-9]+)?))\\b"
+    },
+
+    "boolean": {
+      "name": "constant.language.boolean.xcl-twee",
+      "match": "\\b(true|false)\\b"
+    },
+
+    "code-string-double": {
+      "name": "string.quoted.double.xcl-twee",
+      "begin": "(?x)(?:(?<=\\(|\\{|\\[|=|:|\\bto\\b|\\bis\\b|\\binto\\b)\\s*|(?<=,))\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xcl-twee" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xcl-twee" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xcl-twee", "match": "\\\\." }
+      ]
+    },
+
+    "code-string-single": {
+      "name": "string.quoted.single.xcl-twee",
+      "begin": "(?x)(?:(?<=\\(|\\{|\\[|=|:|\\bto\\b|\\bis\\b|\\binto\\b)\\s*|(?<=,))'",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xcl-twee" }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xcl-twee" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xcl-twee", "match": "\\\\." }
+      ]
+    },
+
+    "string-double": {
+      "name": "string.quoted.double.xcl-twee",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xcl-twee" }
+      },
+      "end": "\"",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xcl-twee" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xcl-twee", "match": "\\\\." }
+      ]
+    },
+
+    "string-single": {
+      "name": "string.quoted.single.xcl-twee",
+      "begin": "(?<![\\w])'(?!s\\b)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.xcl-twee" }
+      },
+      "end": "'",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.xcl-twee" }
+      },
+      "patterns": [
+        { "name": "constant.character.escape.xcl-twee", "match": "\\\\." }
+      ]
+    }
+  }
+}

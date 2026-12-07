@@ -1,0 +1,194 @@
+{
+  "name": "Blessing",
+  "dark": true,
+  "author": "Aphrodite",
+  "colors": {
+    "blessingPurple": "#74569b",
+    "blessingMint": "#f0f8e6",
+    "blessingTeal": "#4a8b7f",
+
+    "blessingDeep": "#2d1b3d",
+    "blessingBg": "#4b3a63",
+    "blessingBorder": "#5a4372",
+
+    "blessingAccent": "#4a8b7f",
+    "blessingAccentSoft": "rgba(74, 139, 127, 0.35)",
+    "blessingAccentSofter": "rgba(74, 139, 127, 0.22)",
+
+    "blessingLime": "#b6df88",
+    "blessingLimeSoft": "rgba(182, 223, 136, 0.35)",
+    "blessingLimeSofter": "rgba(182, 223, 136, 0.22)",
+
+    "surface1": "rgba(116, 86, 155, 0.17)",
+    "surface2": "rgba(116, 86, 155, 0.25)",
+    "surface3": "rgba(116, 86, 155, 0.33)",
+
+    "deepOverlay": "rgba(45, 27, 61, 0.48)",
+    "popupBg": "rgba(75, 58, 99, 0.92)"
+  },
+
+  "ui": {
+    "*": {
+      "background": "blessingBg",
+      "foreground": "blessingMint",
+
+      "disabledText": "rgba(240, 248, 230, 0.55)",
+
+      "selectionBackground": "deepOverlay",
+      "selectionForeground": "blessingMint",
+
+      "selectedBackground": "surface2",
+      "hoverBackground": "surface1",
+
+      "underlineColor": "blessingTeal",
+      "errorFocusColor": "blessingTeal"
+    },
+
+    "Component.borderColor": "blessingBorder",
+    "Component.focusColor": "blessingTeal",
+    "Component.accentColor": "blessingTeal",
+    "Component.errorFocusColor": "blessingTeal",
+    "Component.warningFocusColor": "blessingTeal",
+    "Component.infoForeground": "blessingTeal",
+
+    "Borders": {
+      "color": "blessingBorder",
+      "ContrastBorderColor": "blessingTeal"
+    },
+
+    "TitlePane.background": "blessingPurple",
+    "TitlePane.foreground": "blessingMint",
+
+    "Panel.background": "blessingBg",
+    "Panel.foreground": "blessingMint",
+
+    "ScrollPane.background": "blessingBg",
+    "Viewport.background": "blessingBg",
+
+    "Popup.background": "popupBg",
+    "Popup.borderColor": "blessingBorder",
+
+    "MenuBar.background": "blessingPurple",
+    "MenuBar.foreground": "blessingMint",
+    "Menu.background": "blessingPurple",
+    "Menu.foreground": "blessingMint",
+    "MenuItem.background": "blessingPurple",
+    "MenuItem.foreground": "blessingMint",
+    "MenuItem.selectionBackground": "deepOverlay",
+    "MenuItem.selectionForeground": "blessingMint",
+
+    "ComboBox.background": "surface2",
+    "ComboBox.foreground": "blessingMint",
+    "ComboBox.selectionBackground": "deepOverlay",
+    "ComboBox.selectionForeground": "blessingMint",
+
+    "TextField.background": "surface2",
+    "TextField.foreground": "blessingMint",
+    "TextField.inactiveForeground": "rgba(240, 248, 230, 0.70)",
+    "TextField.selectionBackground": "deepOverlay",
+    "TextField.selectionForeground": "blessingMint",
+
+    "TextArea.background": "surface2",
+    "TextArea.foreground": "blessingMint",
+    "TextArea.selectionBackground": "deepOverlay",
+    "TextArea.selectionForeground": "blessingMint",
+
+    "PasswordField.background": "surface2",
+    "PasswordField.foreground": "blessingMint",
+    "PasswordField.selectionBackground": "deepOverlay",
+    "PasswordField.selectionForeground": "blessingMint",
+
+    "Editor.background": "blessingBg",
+    "Editor.foreground": "blessingMint",
+    "Editor.selectionBackground": "deepOverlay",
+    "Editor.selectionForeground": "blessingMint",
+
+    "Label.foreground": "blessingMint",
+
+    "Link.foreground": "blessingTeal",
+    "Link.hoverForeground": "blessingMint",
+    "Link.pressedForeground": "blessingTeal",
+
+    "Button.background": "surface3",
+    "Button.foreground": "blessingMint",
+    "Button.hoverBackground": "rgba(116, 86, 155, 0.43)",
+    "Button.pressedBackground": "deepOverlay",
+
+    "Button.default.background": "blessingTeal",
+    "Button.default.foreground": "blessingMint",
+    "Button.default.hoverBackground": "rgba(74, 139, 127, 0.85)",
+    "Button.default.pressedBackground": "rgba(74, 139, 127, 0.65)",
+    "Button.default.borderColor": "blessingTeal",
+
+    "ToggleButton.background": "surface2",
+    "ToggleButton.foreground": "blessingMint",
+    "ToggleButton.selectedBackground": "blessingTeal",
+    "ToggleButton.selectedForeground": "blessingMint",
+
+    "CheckBox.icon.background": "surface2",
+    "CheckBox.icon.borderColor": "blessingBorder",
+    "CheckBox.icon.checkmarkColor": "blessingDeep",
+    "CheckBox.icon.selectedBorderColor": "blessingTeal",
+    "CheckBox.icon.selectedBackground": "blessingMint",
+    "CheckBox.icon.focusedBorderColor": "blessingTeal",
+
+    "RadioButton.icon.background": "surface2",
+    "RadioButton.icon.borderColor": "blessingBorder",
+    "RadioButton.icon.dotColor": "blessingDeep",
+    "RadioButton.icon.selectedBorderColor": "blessingTeal",
+    "RadioButton.icon.selectedBackground": "blessingMint",
+    "RadioButton.icon.focusedBorderColor": "blessingTeal",
+
+    "Table.background": "surface1",
+    "Table.foreground": "blessingMint",
+    "Table.gridColor": "blessingBorder",
+    "Table.selectionBackground": "deepOverlay",
+    "Table.selectionForeground": "blessingMint",
+    "Table.focusCellHighlightBorder": "blessingTeal",
+
+    "List.background": "surface1",
+    "List.foreground": "blessingMint",
+    "List.selectionBackground": "deepOverlay",
+    "List.selectionForeground": "blessingMint",
+
+    "Tree.background": "surface1",
+    "Tree.foreground": "blessingMint",
+    "Tree.selectionBackground": "deepOverlay",
+    "Tree.selectionForeground": "blessingMint",
+
+    "ProgressBar.foreground": "blessingTeal",
+    "ProgressBar.background": "surface1",
+
+    "TabbedPane.background": "blessingBg",
+    "TabbedPane.foreground": "blessingMint",
+    "TabbedPane.selectedBackground": "surface2",
+    "TabbedPane.selectedForeground": "blessingMint",
+    "TabbedPane.underlineColor": "blessingTeal",
+    "TabbedPane.hoverColor": "surface1",
+    "TabbedPane.focusColor": "blessingTeal",
+
+    "Focus.color": "blessingTeal",
+
+    "Actions.Blue": "blessingTeal",
+    "Actions.Green": "blessingTeal",
+    "Actions.Grey": "rgba(240, 248, 230, 0.70)",
+    "Actions.Red": "rgba(255, 120, 160, 0.95)",
+    "Actions.Yellow": "rgba(255, 220, 130, 0.95)",
+    "Actions.Icon": "blessingMint",
+    "Actions.IconHover": "blessingTeal",
+    "Actions.IconPressed": "blessingTeal"
+  },
+
+  "icons": {
+    "ColorPalette": {
+      "Checkbox.Foreground.Selected": "blessingTeal",
+      "RadioButton.Foreground.Selected": "blessingTeal",
+      "ActionButton.icon": "blessingMint",
+      "ActionButton.iconHover": "blessingTeal",
+      "ActionButton.iconPressed": "blessingTeal",
+      "Objects.Grey": "rgba(240, 248, 230, 0.75)",
+      "Objects.Blue": "blessingTeal",
+      "Objects.Green": "blessingTeal"
+    }
+  }
+}
